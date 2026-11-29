@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from cost_aware_model_router.resilience import (
+from shapley.resilience import (
     CircuitBreakerConfig,
     CircuitState,
     ProviderCircuitBreaker,
 )
-from cost_aware_model_router.schemas import ModelTier
+from shapley.schemas import ModelTier
 
 
 class FakeClock:

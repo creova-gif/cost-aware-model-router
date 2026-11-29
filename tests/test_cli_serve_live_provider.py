@@ -4,13 +4,13 @@ from decimal import Decimal
 
 import pytest
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     AnthropicAdapter,
     DeterministicFixtureAdapter,
     OpenAICompatibleAdapter,
 )
-from cost_aware_model_router.cli import _build_gateway_for_serve, build_parser
-from cost_aware_model_router.resilience import FallbackChainAdapter
+from shapley.cli import _build_gateway_for_serve, build_parser
+from shapley.resilience import FallbackChainAdapter
 
 
 def test_serve_parser_live_provider_flags() -> None:

@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from cost_aware_model_router.cli import build_parser, main
-from cost_aware_model_router.judge import HoldoutGeneralizationReport
+from shapley.cli import build_parser, main
+from shapley.judge import HoldoutGeneralizationReport
 
 
 def test_build_parser_audit_holdout_defaults() -> None:

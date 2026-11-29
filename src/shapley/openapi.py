@@ -20,7 +20,7 @@ def build_openapi_spec(version: str = _DEFAULT_API_VERSION) -> dict[str, Any]:
     return {
         "openapi": "3.1.0",
         "info": {
-            "title": "Cost-Aware Model Router API",
+            "title": "Shapley API",
             "version": version,
             "description": (
                 "OpenAI-compatible cost-aware LLM routing gateway with Pareto policy "

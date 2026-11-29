@@ -3,18 +3,18 @@ from __future__ import annotations
 import asyncio
 import re
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     DeterministicFixtureAdapter,
     generate_bundled_workload,
     load_bundled_catalog,
 )
-from cost_aware_model_router.policies import (
+from shapley.policies import (
     build_evaluation_matrix,
     default_policy_suite,
     evaluate_policy_suite,
 )
-from cost_aware_model_router.receipt import build_savings_receipt, render_receipt_markdown
-from cost_aware_model_router.report import render_pareto_explorer_html
+from shapley.receipt import build_savings_receipt, render_receipt_markdown
+from shapley.report import render_pareto_explorer_html
 
 
 def _build_fixture_report_html() -> str:

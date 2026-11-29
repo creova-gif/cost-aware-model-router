@@ -7,7 +7,7 @@ import threading
 import pytest
 from pydantic import ValidationError
 
-from cost_aware_model_router.governance import (
+from shapley.governance import (
     AuthDecision,
     TenantAuthRegistry,
     TenantKeyRecord,
@@ -148,7 +148,7 @@ def test_unknown_key_returns_401_and_uses_constant_time_compare(
         compare_calls.append((a, b))
         return real_compare(a, b)
 
-    monkeypatch.setattr("cost_aware_model_router.governance.hmac.compare_digest", spy_compare)
+    monkeypatch.setattr("shapley.governance.hmac.compare_digest", spy_compare)
 
     bad_decision = registry.authenticate_and_authorize(
         "Bearer crk_wrong.secret",

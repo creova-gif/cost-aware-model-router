@@ -10,8 +10,8 @@ from typing import Any, assert_never
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from cost_aware_model_router.resilience import BoundedTTLCache
-from cost_aware_model_router.schemas import (
+from shapley.resilience import BoundedTTLCache
+from shapley.schemas import (
     TIER_ORDER,
     ComplexityFeatures,
     ModelTier,

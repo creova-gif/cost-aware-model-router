@@ -11,8 +11,8 @@ from pathlib import Path
 from types import TracebackType
 from typing import assert_never
 
-from cost_aware_model_router.gateway import ShadowComparisonRecord
-from cost_aware_model_router.schemas import (
+from shapley.gateway import ShadowComparisonRecord
+from shapley.schemas import (
     TIER_ORDER,
     ModelTier,
     ProvenanceTag,
@@ -20,8 +20,8 @@ from cost_aware_model_router.schemas import (
     format_usd_str,
     quantize_usd,
 )
-from cost_aware_model_router.telemetry import OTelSpanRecord
-from cost_aware_model_router.thermostat import SpendLedgerEntry, SpendSummary
+from shapley.telemetry import OTelSpanRecord
+from shapley.thermostat import SpendLedgerEntry, SpendSummary
 
 _logger = logging.getLogger(__name__)
 _ZERO_USD = Decimal("0.00000000")

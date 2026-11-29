@@ -5,16 +5,16 @@ import asyncio
 import pytest
 from pydantic import ValidationError
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     DeterministicFixtureAdapter,
     load_bundled_catalog,
 )
-from cost_aware_model_router.gateway import (
+from shapley.gateway import (
     ChatCompletionRequest,
     ChatMessage,
     OpenAIRouterGateway,
 )
-from cost_aware_model_router.policies import default_policy_suite
+from shapley.policies import default_policy_suite
 
 
 def _default_gateway() -> OpenAIRouterGateway:

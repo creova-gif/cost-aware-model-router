@@ -7,17 +7,17 @@ from concurrent.futures import ThreadPoolExecutor
 import httpx
 import pytest
 
-from cost_aware_model_router.adapters import DeterministicFixtureAdapter, load_bundled_catalog
-from cost_aware_model_router.gateway import OpenAIRouterGateway
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.schemas import (
+from shapley.adapters import DeterministicFixtureAdapter, load_bundled_catalog
+from shapley.gateway import OpenAIRouterGateway
+from shapley.policies import default_policy_suite
+from shapley.schemas import (
     ExecutionTrace,
     ModelTier,
     PolicySpec,
     PricingCatalog,
     WorkloadItem,
 )
-from cost_aware_model_router.server import _RouterHTTPServer, create_router_http_server
+from shapley.server import _RouterHTTPServer, create_router_http_server
 
 
 def _policy_by_id(policy_id: str) -> PolicySpec:

@@ -3,9 +3,9 @@ from __future__ import annotations
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
 
-from cost_aware_model_router.schemas import format_usd_str
-from cost_aware_model_router.telemetry import OTelAttributeValue, OTelSpanRecord
-from cost_aware_model_router.thermostat import SpendSummary
+from shapley.schemas import format_usd_str
+from shapley.telemetry import OTelAttributeValue, OTelSpanRecord
+from shapley.thermostat import SpendSummary
 
 
 def escape_prometheus_label_value(value: str) -> str:

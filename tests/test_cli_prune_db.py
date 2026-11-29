@@ -5,12 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from cost_aware_model_router.cli import build_parser, main
-from cost_aware_model_router.gateway import ShadowComparisonRecord
-from cost_aware_model_router.schemas import ModelTier, ProvenanceTag, TaskCategory
-from cost_aware_model_router.store import SQLiteEconomicsStore
-from cost_aware_model_router.telemetry import OTelSpanRecord
-from cost_aware_model_router.thermostat import SpendLedgerEntry
+from shapley.cli import build_parser, main
+from shapley.gateway import ShadowComparisonRecord
+from shapley.schemas import ModelTier, ProvenanceTag, TaskCategory
+from shapley.store import SQLiteEconomicsStore
+from shapley.telemetry import OTelSpanRecord
+from shapley.thermostat import SpendLedgerEntry
 
 
 def _parse_kv_output(stdout: str) -> dict[str, str]:
@@ -91,7 +91,7 @@ def test_main_prune_db_removes_old_rows_and_preserves_recent_and_ledger(
     with SQLiteEconomicsStore(db_path) as store:
         # Insert aged rows (2 hours old)
         monkeypatch.setattr(
-            "cost_aware_model_router.store.time.time_ns",
+            "shapley.store.time.time_ns",
             lambda: (base_epoch - 7200) * 1_000_000_000,
         )
         store.record_ledger_entry(_make_ledger_entry("req-old", "0.02000000"))
@@ -101,14 +101,14 @@ def test_main_prune_db_removes_old_rows_and_preserves_recent_and_ledger(
 
         # Insert recent rows (5 minutes old)
         monkeypatch.setattr(
-            "cost_aware_model_router.store.time.time_ns",
+            "shapley.store.time.time_ns",
             lambda: (base_epoch - 300) * 1_000_000_000,
         )
         store.record_ledger_entry(_make_ledger_entry("req-new", "0.03000000"))
         store.record_shadow_comparison(_make_shadow_record("shadow-new-1"))
         store.record_span(_make_span("0000000000000002"))
 
-    monkeypatch.setattr("cost_aware_model_router.store.time.time", lambda: float(base_epoch))
+    monkeypatch.setattr("shapley.store.time.time", lambda: float(base_epoch))
 
     rc = main(["prune-db", "--db-path", str(db_path), "--max-age-hours", "1"])
     assert rc == 0

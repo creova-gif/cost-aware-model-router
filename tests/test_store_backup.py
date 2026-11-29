@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from cost_aware_model_router.cli import build_parser, main
-from cost_aware_model_router.schemas import ModelTier, ProvenanceTag, TaskCategory
-from cost_aware_model_router.store import SQLiteEconomicsStore
-from cost_aware_model_router.thermostat import SpendLedgerEntry
+from shapley.cli import build_parser, main
+from shapley.schemas import ModelTier, ProvenanceTag, TaskCategory
+from shapley.store import SQLiteEconomicsStore
+from shapley.thermostat import SpendLedgerEntry
 
 
 def _make_ledger_entry(request_id: str, cost_usd: str, *, passed: bool = True) -> SpendLedgerEntry:

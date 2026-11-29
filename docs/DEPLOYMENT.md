@@ -1,6 +1,6 @@
 # Production Deployment Guide
 
-This guide covers container packaging, Kubernetes probes and graceful shutdown, tenant API key lifecycle management, multi-tenant budget policies, structured access logging, SQLite maintenance, and Prometheus alerting for `cost-aware-model-router`.
+This guide covers container packaging, Kubernetes probes and graceful shutdown, tenant API key lifecycle management, multi-tenant budget policies, structured access logging, SQLite maintenance, and Prometheus alerting for `shapley`.
 
 ---
 
@@ -14,13 +14,13 @@ The repository ships a minimal `python:3.12-slim` image (`Dockerfile`) that:
 - Creates and runs as non-root user `appuser` (UID `10001`).
 - Exposes port `8080`.
 - Configures a container `HEALTHCHECK` against `http://127.0.0.1:8080/healthz`.
-- Defaults to `cost-router serve --host 0.0.0.0 --port 8080`.
+- Defaults to `shapley serve --host 0.0.0.0 --port 8080`.
 
 Build and run locally:
 
 ```bash
-docker build -t cost-router:latest .
-docker run -d --name cost-router -p 8080:8080 cost-router:latest
+docker build -t shapley:latest .
+docker run -d --name shapley -p 8080:8080 shapley:latest
 ```
 
 ### `docker-compose.yml`
@@ -31,7 +31,7 @@ For single-node deployments with durable SQLite persistence and provider circuit
 docker compose up -d --build
 ```
 
-`docker-compose.yml` mounts the named volume `cost_router_data` at `/data`, starts `cost-router serve` with `--db-path /data/economics.db --enable-fallback`, sets `restart: unless-stopped`, and configures a `healthcheck` against `/readyz`.
+`docker-compose.yml` mounts the named volume `shapley_data` at `/data`, starts `shapley serve` with `--db-path /data/economics.db --enable-fallback`, sets `restart: unless-stopped`, and configures a `healthcheck` against `/readyz`.
 
 ---
 
@@ -66,7 +66,7 @@ readinessProbe:
 
 ### Graceful `SIGTERM` Shutdown
 
-`cost-router serve` registers a `SIGTERM` signal handler (`src/cost_aware_model_router/cli.py`) that:
+`shapley serve` registers a `SIGTERM` signal handler (`src/shapley/cli.py`) that:
 1. Spawns a daemon thread calling `server.shutdown()` so `serve_forever()` exits cleanly without deadlocking the signal handler.
 2. Calls `server.server_close()`, which stops and joins the shared `_AsyncLoopRunner` background `asyncio` event loop.
 3. Calls `store.close()`, which runs `PRAGMA wal_checkpoint(TRUNCATE)` before closing the SQLite connection.
@@ -77,17 +77,17 @@ Set `terminationGracePeriodSeconds: 30` on the Pod spec so Kubernetes allows in-
 
 ## 3. Tenant API Key Lifecycle
 
-`cost-router` stores only non-secret key metadata and SHA-256 digests (`key_sha256`) in the auth registry JSON file. All mutating CLI commands (`issue-key`, `rotate-key`, `revoke-key`) use `_write_auth_config_atomic()`, which writes to a temporary file in the target directory, calls `os.fsync()`, sets `0o600` permissions, and atomically replaces the target with `os.replace()`.
+`shapley` stores only non-secret key metadata and SHA-256 digests (`key_sha256`) in the auth registry JSON file. All mutating CLI commands (`issue-key`, `rotate-key`, `revoke-key`) use `_write_auth_config_atomic()`, which writes to a temporary file in the target directory, calls `os.fsync()`, sets `0o600` permissions, and atomically replaces the target with `os.replace()`.
 
 ### Issue a Key
 
 ```bash
-cost-router issue-key \
+shapley issue-key \
   --org-id org_acme \
   --role router_client \
   --rate-limit-rps 20.0 \
   --burst-capacity 40 \
-  --out /etc/cost-router/keys.json
+  --out /etc/shapley/keys.json
 ```
 
 Supported `--role` values: `router_client`, `auditor`, `admin`. Save the printed `token=crk_...` output immediately; raw tokens are never persisted to disk.
@@ -95,7 +95,7 @@ Supported `--role` values: `router_client`, `auditor`, `admin`. Save the printed
 ### List Keys
 
 ```bash
-cost-router list-keys --auth-config /etc/cost-router/keys.json
+shapley list-keys --auth-config /etc/shapley/keys.json
 ```
 
 ### Rotate a Key
@@ -103,7 +103,7 @@ cost-router list-keys --auth-config /etc/cost-router/keys.json
 Atomically disables the old `key_id` and issues a replacement key with identical `org_id`, `role`, `rate_limit_rps`, and `burst_capacity`:
 
 ```bash
-cost-router rotate-key --key-id <key_id> --auth-config /etc/cost-router/keys.json
+shapley rotate-key --key-id <key_id> --auth-config /etc/shapley/keys.json
 ```
 
 ### Revoke a Key
@@ -111,10 +111,10 @@ cost-router rotate-key --key-id <key_id> --auth-config /etc/cost-router/keys.jso
 Disables an existing key (`enabled=false`) without deleting its audit record:
 
 ```bash
-cost-router revoke-key --key-id <key_id> --auth-config /etc/cost-router/keys.json
+shapley revoke-key --key-id <key_id> --auth-config /etc/shapley/keys.json
 ```
 
-Pass `--auth-config /etc/cost-router/keys.json` to `cost-router serve` to enforce authentication.
+Pass `--auth-config /etc/shapley/keys.json` to `shapley serve` to enforce authentication.
 
 ---
 
@@ -143,12 +143,12 @@ Use `--budget-config` to enforce per-tenant and per-agent `AgentBudgetThermostat
 Start the server with:
 
 ```bash
-cost-router serve \
+shapley serve \
   --host 0.0.0.0 \
   --port 8080 \
   --db-path /data/economics.db \
-  --auth-config /etc/cost-router/keys.json \
-  --budget-config /etc/cost-router/budgets.json \
+  --auth-config /etc/shapley/keys.json \
+  --budget-config /etc/shapley/budgets.json \
   --enable-fallback \
   --access-log
 ```
@@ -157,7 +157,7 @@ cost-router serve \
 
 ## 5. Structured Access Logging (`--access-log`)
 
-Passing `--access-log` to `cost-router serve` emits one compact JSON line to `stdout` per HTTP response:
+Passing `--access-log` to `shapley serve` emits one compact JSON line to `stdout` per HTTP response:
 
 ```json
 {"request_id":"a1b2c3d4...","method":"POST","path":"/v1/chat/completions","status_code":200,"duration_ms":14.821}
@@ -173,13 +173,13 @@ Default `BaseHTTPRequestHandler` stderr logging is suppressed so log collectors 
 
 ### Pruning Old Telemetry (`prune-db`)
 
-Run `cost-router prune-db` on a schedule to bound database growth. It deletes `shadow_comparisons` and `otel_spans` older than `--max-age-hours` (default `168.0` = 7 days) while preserving `spend_ledger` rows so `/v1/finops/economics` totals remain intact:
+Run `shapley prune-db` on a schedule to bound database growth. It deletes `shadow_comparisons` and `otel_spans` older than `--max-age-hours` (default `168.0` = 7 days) while preserving `spend_ledger` rows so `/v1/finops/economics` totals remain intact:
 
 ```yaml
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: cost-router-prune-db
+  name: shapley-prune-db
 spec:
   schedule: "0 3 * * *"
   jobTemplate:
@@ -189,9 +189,9 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: prune-db
-              image: cost-router:latest
+              image: shapley:latest
               args:
-                - "cost-router"
+                - "shapley"
                 - "prune-db"
                 - "--db-path"
                 - "/data/economics.db"
@@ -218,20 +218,20 @@ Configure Prometheus to scrape `/metrics` using a Bearer token issued with `--ro
 
 ```yaml
 scrape_configs:
-  - job_name: cost-router
+  - job_name: shapley
     metrics_path: /metrics
     authorization:
       type: Bearer
       credentials_file: /etc/prometheus/secrets/cost_router_auditor_token
     static_configs:
-      - targets: ["cost-router:8080"]
+      - targets: ["shapley:8080"]
 ```
 
 ### Recommended Alerting Rules
 
 ```yaml
 groups:
-  - name: cost-router-alerts
+  - name: shapley-alerts
     rules:
       - alert: CostRouterCircuitBreakerOpen
         expr: cost_router_circuit_state == 2

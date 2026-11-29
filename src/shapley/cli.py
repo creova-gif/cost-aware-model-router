@@ -15,8 +15,8 @@ from decimal import Decimal
 from pathlib import Path
 from types import FrameType
 
-from cost_aware_model_router import __version__
-from cost_aware_model_router.adapters import (
+from shapley import __version__
+from shapley.adapters import (
     AnthropicAdapter,
     DeterministicFixtureAdapter,
     OpenAICompatibleAdapter,
@@ -24,39 +24,39 @@ from cost_aware_model_router.adapters import (
     generate_bundled_workload,
     load_bundled_catalog,
 )
-from cost_aware_model_router.evaluators import evaluate_trace
-from cost_aware_model_router.gateway import (
+from shapley.evaluators import evaluate_trace
+from shapley.gateway import (
     ChatCompletionRequest,
     ChatMessage,
     OpenAIRouterGateway,
     ThermostatBlockedError,
 )
-from cost_aware_model_router.governance import TenantAuthRegistry, TenantRole
-from cost_aware_model_router.judge import (
+from shapley.governance import TenantAuthRegistry, TenantRole
+from shapley.judge import (
     HoldoutGeneralizationReport,
     OutOfSamplePolicyAuditor,
 )
-from cost_aware_model_router.learner import (
+from shapley.learner import (
     ContextualBanditConfig,
     ContextualBanditRouter,
 )
-from cost_aware_model_router.policies import (
+from shapley.policies import (
     build_evaluation_matrix,
     default_policy_suite,
     evaluate_policy_suite,
 )
-from cost_aware_model_router.receipt import (
+from shapley.receipt import (
     build_savings_receipt,
     render_receipt_markdown,
     verify_receipt_file,
 )
-from cost_aware_model_router.report import render_pareto_explorer_html
-from cost_aware_model_router.resilience import (
+from shapley.report import render_pareto_explorer_html
+from shapley.resilience import (
     CircuitBreakerConfig,
     FallbackChainAdapter,
     ProviderCircuitBreaker,
 )
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     ModelTier,
     PolicySpec,
     PricingCatalog,
@@ -65,14 +65,14 @@ from cost_aware_model_router.schemas import (
     WorkloadItem,
     format_usd_str,
 )
-from cost_aware_model_router.server import create_router_http_server
-from cost_aware_model_router.store import SQLiteEconomicsStore
-from cost_aware_model_router.telemetry import (
+from shapley.server import create_router_http_server
+from shapley.store import SQLiteEconomicsStore
+from shapley.telemetry import (
     InMemorySpanExporter,
     load_policies_from_json,
     split_workload_holdout,
 )
-from cost_aware_model_router.thermostat import (
+from shapley.thermostat import (
     AgentBudgetThermostat,
     BudgetPolicy,
     SpendSummary,
@@ -193,8 +193,8 @@ def _print_receipt_summary(receipt: SavingsReceipt, out_dir: Path) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="cost-router",
-        description="Cost-Aware Model Router — 3-Tier Pareto Optimizer & Auditable Savings Receipt CLI",
+        prog="shapley",
+        description="Shapley — 3-Tier Pareto Optimizer & Auditable Savings Receipt CLI",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -1174,7 +1174,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         raw_host, bound_port = server.server_address[:2]
         bound_host = raw_host.decode("utf-8") if isinstance(raw_host, bytes) else raw_host
-        print(f"cost-router listening on http://{bound_host}:{bound_port}")
+        print(f"shapley listening on http://{bound_host}:{bound_port}")
 
         def _handle_sigterm(_signum: int, _frame: FrameType | None) -> None:
             threading.Thread(target=server.shutdown, daemon=True).start()

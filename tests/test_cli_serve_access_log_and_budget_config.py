@@ -7,17 +7,17 @@ from pathlib import Path
 
 import pytest
 
-from cost_aware_model_router.cli import (
+from shapley.cli import (
     _build_gateway_for_serve,
     _load_budget_policies,
     build_parser,
 )
-from cost_aware_model_router.gateway import (
+from shapley.gateway import (
     ChatCompletionRequest,
     ChatMessage,
     ThermostatBlockedError,
 )
-from cost_aware_model_router.thermostat import BudgetPolicy
+from shapley.thermostat import BudgetPolicy
 
 
 def test_serve_parser_access_log_and_budget_config_flags(tmp_path: Path) -> None:

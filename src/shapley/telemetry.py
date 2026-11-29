@@ -12,7 +12,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     ModelTier,
     PolicySpec,
     ProvenanceTag,

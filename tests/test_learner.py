@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from cost_aware_model_router.learner import (
+from shapley.learner import (
     ArmStats,
     ComplexityBucket,
     ContextualBanditConfig,
     ContextualBanditRouter,
     bucket_for_score,
 )
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     TIER_ORDER,
     ComplexityFeatures,
     EvalRule,

@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 
-from cost_aware_model_router.gateway import ShadowComparisonRecord
-from cost_aware_model_router.schemas import ModelTier, ProvenanceTag, TaskCategory
-from cost_aware_model_router.store import SQLiteEconomicsStore
-from cost_aware_model_router.telemetry import OTelSpanRecord
-from cost_aware_model_router.thermostat import SpendLedgerEntry
+from shapley.gateway import ShadowComparisonRecord
+from shapley.schemas import ModelTier, ProvenanceTag, TaskCategory
+from shapley.store import SQLiteEconomicsStore
+from shapley.telemetry import OTelSpanRecord
+from shapley.thermostat import SpendLedgerEntry
 
 
 def _make_ledger_entry(

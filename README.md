@@ -1,4 +1,4 @@
-# Cost-Aware Model Router & FinOps Control Plane
+# Shapley & FinOps Control Plane
 
 **Evidence-first 3-tier LLM routing, interactive 2D Pareto frontier optimization, autonomous Agent Budget Thermostat, shadow-mode gateway, and SHA-256 auditable FinOps savings receipts.**
 
@@ -6,7 +6,7 @@
 [![Version](https://img.shields.io/badge/version-v0.4.0-blue.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
-[![Pydantic v2](https://img.shields.io/badge/pydantic-v2-brightgreen.svg)](src/cost_aware_model_router/schemas.py)
+[![Pydantic v2](https://img.shields.io/badge/pydantic-v2-brightgreen.svg)](src/shapley/schemas.py)
 [![Typed: mypy --strict](https://img.shields.io/badge/mypy-strict-checked.svg)](pyproject.toml)
 [![Security: Zero-Eval & Digest-Only](https://img.shields.io/badge/security-STRIDE%20hardened-success.svg)](docs/THREAT_MODEL.md)
 
@@ -20,9 +20,9 @@ Engineering teams running AI applications and autonomous agents face an **infere
 
 As a result, teams either overpay by sending every prompt to a frontier model (`all-frontier`) or hesitate to enable automated routing because they cannot prove whether cost savings silently broke JSON schemas, SQL safety invariants, or multi-step reasoning on their own workload.
 
-**Cost-Aware Model Router** closes this gap by combining an offline **3-Tier Replay & 2D Pareto Optimizer** with a runtime **Agent Budget Thermostat**, **OpenAI-Compatible Shadow/Active Gateway**, and **OpenTelemetry `gen_ai.*` FinOps Instrumentation**:
+**Shapley** closes this gap by combining an offline **3-Tier Replay & 2D Pareto Optimizer** with a runtime **Agent Budget Thermostat**, **OpenAI-Compatible Shadow/Active Gateway**, and **OpenTelemetry `gen_ai.*` FinOps Instrumentation**:
 
-1. **Zero-API-Key Reproducibility:** Run `cost-router demo` in under 2 seconds with zero API keys, zero databases, and zero background servers to generate an interactive single-file HTML Pareto Explorer (`pareto-explorer.html`) and a tamper-evident savings receipt (`savings-receipt.json` + `savings-receipt.md`).
+1. **Zero-API-Key Reproducibility:** Run `shapley demo` in under 2 seconds with zero API keys, zero databases, and zero background servers to generate an interactive single-file HTML Pareto Explorer (`pareto-explorer.html`) and a tamper-evident savings receipt (`savings-receipt.json` + `savings-receipt.md`).
 2. **Goodput (Cost per Successful Outcome), Not Blind Token Cheapness:** Policies are evaluated on `cost_per_successful_outcome_usd` under explicit quality floors ($q_{\min}$) and benchmarked against a clearly separated offline hindsight-oracle upper bound (`ear-oracle`, $\tau$-equivalence).
 3. **Strict Per-Metric Provenance (`measured`, `modeled`, `unknown`):** Every execution trace tags `tokens_provenance`, `latency_provenance`, `verdict_provenance`, and `cost_provenance` independently. Any request with an `unknown` metric on any tier is excluded from cross-policy savings percentages via a **complete-case intersection** while its burned spend is tracked separately.
 
@@ -32,12 +32,12 @@ As a result, teams either overpay by sending every prompt to a frontier model (`
 
 | # | Capability | Key Modules | What It Delivers |
 |---|---|---|---|
-| **1** | **Intelligent Model Routing** | [policies.py](src/cost_aware_model_router/policies.py), [schemas.py](src/cost_aware_model_router/schemas.py) | Evaluates deployable policies (`static_tier`, `complexity_threshold` with transparent weighted feature scoring, and `cascade_escalation` with cumulative cost/latency accounting and `latency_sla` short-circuiting) alongside the non-deployable `ear_oracle` theoretical ceiling. |
-| **2** | **Live Inference Economics** | [receipt.py](src/cost_aware_model_router/receipt.py), [schemas.py](src/cost_aware_model_router/schemas.py) | 8-place quantized `Decimal` USD accounting (`ROUND_HALF_UP`), per-metric provenance (`measured` vs `modeled` vs `unknown`), goodput (`cost_per_successful_outcome_usd`), complete-case intersection, and canonical SHA-256 tamper-evident `SavingsReceipt` generation & verification. |
-| **3** | **Shadow Mode & Traffic Replay** | [gateway.py](src/cost_aware_model_router/gateway.py), [adapters.py](src/cost_aware_model_router/adapters.py) | Deterministic offline 3-tier replay (`DeterministicFixtureAdapter`), live async OpenAI/Ollama replay (`OpenAICompatibleAdapter` with `--max-cost-usd` circuit breaker), and runtime `OpenAIRouterGateway` shadow mode (`shadow_mode=True`) that serves baseline responses while recording counterfactual tier savings. |
-| **4** | **Agent Budget Thermostat** | [thermostat.py](src/cost_aware_model_router/thermostat.py) | Per-tenant (`org_id`) and per-agent (`agent_id`) budget envelopes that progressively step down allowed model tiers (`NORMAL -> THROTTLED_TO_MID -> THROTTLED_TO_COMPACT -> CIRCUIT_OPEN`) as utilization crosses soft/hard thresholds, plus sliding-window `prompt_sha256` streak detection to halt runaway agent retry loops. |
-| **5** | **Developer Experience & OpenTelemetry** | [report.py](src/cost_aware_model_router/report.py), [telemetry.py](src/cost_aware_model_router/telemetry.py), [cli.py](src/cost_aware_model_router/cli.py) | Self-contained, zero-CDN interactive `pareto-explorer.html` with a live quality-floor slider ($q_{\min}$), collision-free SVG Pareto chart, per-request explanation filter tabs, and OpenTelemetry `gen_ai.*` + `cost_router.*` span attribute instrumentation. |
-| **6** | **Quality-Aware Optimization** | [evaluators.py](src/cost_aware_model_router/evaluators.py), [policies.py](src/cost_aware_model_router/policies.py) | Strictly declarative, zero-`eval` evaluators (`json_schema`, ReDoS-guarded `regex_match`, `exact_match`, `json_field_predicate`, `latency_sla`) paired with an exact 2D Pareto frontier solver where every frontier policy is reachable via the 1D quality floor slider. |
+| **1** | **Intelligent Model Routing** | [policies.py](src/shapley/policies.py), [schemas.py](src/shapley/schemas.py) | Evaluates deployable policies (`static_tier`, `complexity_threshold` with transparent weighted feature scoring, and `cascade_escalation` with cumulative cost/latency accounting and `latency_sla` short-circuiting) alongside the non-deployable `ear_oracle` theoretical ceiling. |
+| **2** | **Live Inference Economics** | [receipt.py](src/shapley/receipt.py), [schemas.py](src/shapley/schemas.py) | 8-place quantized `Decimal` USD accounting (`ROUND_HALF_UP`), per-metric provenance (`measured` vs `modeled` vs `unknown`), goodput (`cost_per_successful_outcome_usd`), complete-case intersection, and canonical SHA-256 tamper-evident `SavingsReceipt` generation & verification. |
+| **3** | **Shadow Mode & Traffic Replay** | [gateway.py](src/shapley/gateway.py), [adapters.py](src/shapley/adapters.py) | Deterministic offline 3-tier replay (`DeterministicFixtureAdapter`), live async OpenAI/Ollama replay (`OpenAICompatibleAdapter` with `--max-cost-usd` circuit breaker), and runtime `OpenAIRouterGateway` shadow mode (`shadow_mode=True`) that serves baseline responses while recording counterfactual tier savings. |
+| **4** | **Agent Budget Thermostat** | [thermostat.py](src/shapley/thermostat.py) | Per-tenant (`org_id`) and per-agent (`agent_id`) budget envelopes that progressively step down allowed model tiers (`NORMAL -> THROTTLED_TO_MID -> THROTTLED_TO_COMPACT -> CIRCUIT_OPEN`) as utilization crosses soft/hard thresholds, plus sliding-window `prompt_sha256` streak detection to halt runaway agent retry loops. |
+| **5** | **Developer Experience & OpenTelemetry** | [report.py](src/shapley/report.py), [telemetry.py](src/shapley/telemetry.py), [cli.py](src/shapley/cli.py) | Self-contained, zero-CDN interactive `pareto-explorer.html` with a live quality-floor slider ($q_{\min}$), collision-free SVG Pareto chart, per-request explanation filter tabs, and OpenTelemetry `gen_ai.*` + `cost_router.*` span attribute instrumentation. |
+| **6** | **Quality-Aware Optimization** | [evaluators.py](src/shapley/evaluators.py), [policies.py](src/shapley/policies.py) | Strictly declarative, zero-`eval` evaluators (`json_schema`, ReDoS-guarded `regex_match`, `exact_match`, `json_field_predicate`, `latency_sla`) paired with an exact 2D Pareto frontier solver where every frontier policy is reachable via the 1D quality floor slider. |
 
 ---
 
@@ -99,29 +99,29 @@ As a result, teams either overpay by sending every prompt to a frontier model (`
              +---------------------------------+ +---------------------------------+
 ```
 
-### Repository Structure (`src/cost_aware_model_router/`)
+### Repository Structure (`src/shapley/`)
 
 | Module | Responsibility |
 |---|---|
-| [schemas.py](src/cost_aware_model_router/schemas.py) | Pydantic v2 domain models (`WorkloadItem`, `ExecutionTrace`, `EvalVerdict`, `MetricProvenance`, `PolicySpec`, `PolicyResult`, `SavingsReceipt`) with 8-place `UsdDecimal` serialization and `extra="forbid"`. |
-| [adapters.py](src/cost_aware_model_router/adapters.py) | `ProviderAdapter` protocol, bundled 60-prompt workload generator, `DeterministicFixtureAdapter`, and hardened async `OpenAICompatibleAdapter` + `AnthropicAdapter` (`Semaphore(8)`, `--max-cost-usd` breaker, non-loopback `http://` auth block, `follow_redirects=False`). |
-| [registry.py](src/cost_aware_model_router/registry.py) | `MultiProviderAdapter` for concurrent heterogeneous 3-tier routing (`tier_adapters` overrides, `TierModelSpec.provider` mapping, `fallback_adapter`, and `ProvenanceTag.UNKNOWN` fallback for unconfigured tiers). |
-| [resilience.py](src/cost_aware_model_router/resilience.py) | `ProviderCircuitBreaker` (`CLOSED -> OPEN -> HALF_OPEN -> CLOSED`, `reset()`), `FallbackChainAdapter` for provenance-safe cross-tier fallback, and `BoundedTTLCache` for O(1) LRU + TTL semantic caching. |
-| [evaluators.py](src/cost_aware_model_router/evaluators.py) | Declarative evaluator engine (`json_schema`, ReDoS-guarded `regex_match`, `exact_match`, `json_field_predicate`, `latency_sla`) separating `content_passed` from `latency_passed`. |
-| [policies.py](src/cost_aware_model_router/policies.py) | Complete-case `UNKNOWN` intersection, deployable policies (`static_tier`, `complexity_threshold`, `cascade_escalation`), `ear_oracle` hindsight benchmark, and exact 2D Pareto frontier solver (`compute_2d_pareto_frontier`, `select_policy_for_floor`). |
-| [receipt.py](src/cost_aware_model_router/receipt.py) | Canonical JSON serializer (`allow_nan=False`, sorted UTF-8 keys, fixed-precision strings), SHA-256 `SavingsReceipt` builder, Markdown renderer, and raw-dict-first `verify_receipt_file()`. |
-| [report.py](src/cost_aware_model_router/report.py) | Self-contained, XSS-hardened HTML generator (`pareto-explorer.html`) with interactive quality floor slider, `document.createElementNS` SVG chart, and filterable decision audit table. |
-| [dashboard.py](src/cost_aware_model_router/dashboard.py) | Zero-CDN, XSS-hardened HTML generator (`render_live_finops_dashboard_html`) for the live FinOps control-plane `/dashboard` (unit economics KPIs, spend breakdowns, shadow-mode comparisons, circuit-breaker health panel, and recent OTel `gen_ai.*` spans). |
-| [thermostat.py](src/cost_aware_model_router/thermostat.py) | Autonomous `AgentBudgetThermostat` with per-`(org_id, agent_id)` spend ledgers, progressive tier throttling (`NORMAL -> THROTTLED_TO_MID -> THROTTLED_TO_COMPACT -> CIRCUIT_OPEN`), and repeated-`prompt_sha256` loop breaker. |
-| [learner.py](src/cost_aware_model_router/learner.py) | Quality-aware UCB1 `ContextualBanditRouter` (`ComplexityBucket`, `ArmStats`, `ContextualBanditConfig`) optimizing goodput across `(TaskCategory, ComplexityBucket)` contexts with `min_quality_floor` gating and deterministic JSON snapshots. |
-| [governance.py](src/cost_aware_model_router/governance.py) | Multi-tenant `TenantAuthRegistry` and thread-safe `TokenBucketRateLimiter` enforcing SHA-256 virtual API keys (`hmac.compare_digest`), RBAC (`admin`/`router_client`/`auditor`), cross-tenant `org_id` anti-spoofing, and per-tenant rate limits. |
-| [gateway.py](src/cost_aware_model_router/gateway.py) | `OpenAIRouterGateway` supporting `/v1/chat/completions` (`ChatCompletionRequest` / `ChatCompletionResponse`), non-disruptive shadow-mode counterfactual evaluation (`ShadowComparisonRecord`), and `/v1/finops/shadow-summary`. |
-| [telemetry.py](src/cost_aware_model_router/telemetry.py) | OpenTelemetry `gen_ai.*` and `cost_router.*` span instrumentation (`OTelSpanRecord`, `InMemorySpanExporter`), declarative policy loader (`load_policies_from_json`), and stratified holdout splitting (`split_workload_holdout`). |
-| [metrics.py](src/cost_aware_model_router/metrics.py) | Zero-dependency Prometheus `0.0.4` / OpenMetrics text exporter (`render_prometheus_metrics`) with label-value escaping (`escape_prometheus_label_value`) for `GET /metrics`. |
-| [judge.py](src/cost_aware_model_router/judge.py) | `LLMJudge` protocol, `DeterministicRubricJudge`, and `OutOfSamplePolicyAuditor` for train/holdout policy generalization audits (`HoldoutGeneralizationReport`). |
-| [server.py](src/cost_aware_model_router/server.py) | Zero-dependency `_RouterHTTPServer` (`ThreadingHTTPServer` + shared `_AsyncLoopRunner` background event loop via `create_router_http_server`) exposing `GET`/`HEAD` `/healthz`, `GET`/`HEAD` `/readyz`, `GET /openapi.json` (OpenAPI `3.1.0`), `/v1/models` and `/v1/models/{model_id}` (`ROUTER_CLIENT`), `/v1/chat/completions` (JSON + `stream=True` SSE `chat.completion.chunk` with 1 MiB `413` payload guard), `/v1/finops/shadow-summary`, `/v1/finops/economics`, `/v1/finops/circuits` (`AUDITOR`), `POST /v1/finops/circuits/reset` (`ADMIN`), `/metrics`, and `/dashboard` (strict `Content-Security-Policy`), with `X-Request-Id` correlation and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cache-Control`). |
-| [store.py](src/cost_aware_model_router/store.py) | Thread-safe WAL-mode `SQLiteEconomicsStore` for durable persistence of `SpendLedgerEntry`, `ShadowComparisonRecord`, and `OTelSpanRecord` with 8-place USD string precision, `SpendSummary` aggregation, `is_healthy()` readiness probe, and `prune_older_than()` telemetry retention pruning. |
-| [cli.py](src/cost_aware_model_router/cli.py) | Command-line interface exposing `cost-router demo`, `cost-router replay`, `cost-router verify-receipt`, `cost-router simulate-thermostat`, `cost-router audit-holdout`, `cost-router train-bandit`, `cost-router issue-key`, `cost-router list-keys`, `cost-router rotate-key`, `cost-router revoke-key`, `cost-router prune-db`, and `cost-router serve`. |
+| [schemas.py](src/shapley/schemas.py) | Pydantic v2 domain models (`WorkloadItem`, `ExecutionTrace`, `EvalVerdict`, `MetricProvenance`, `PolicySpec`, `PolicyResult`, `SavingsReceipt`) with 8-place `UsdDecimal` serialization and `extra="forbid"`. |
+| [adapters.py](src/shapley/adapters.py) | `ProviderAdapter` protocol, bundled 60-prompt workload generator, `DeterministicFixtureAdapter`, and hardened async `OpenAICompatibleAdapter` + `AnthropicAdapter` (`Semaphore(8)`, `--max-cost-usd` breaker, non-loopback `http://` auth block, `follow_redirects=False`). |
+| [registry.py](src/shapley/registry.py) | `MultiProviderAdapter` for concurrent heterogeneous 3-tier routing (`tier_adapters` overrides, `TierModelSpec.provider` mapping, `fallback_adapter`, and `ProvenanceTag.UNKNOWN` fallback for unconfigured tiers). |
+| [resilience.py](src/shapley/resilience.py) | `ProviderCircuitBreaker` (`CLOSED -> OPEN -> HALF_OPEN -> CLOSED`, `reset()`), `FallbackChainAdapter` for provenance-safe cross-tier fallback, and `BoundedTTLCache` for O(1) LRU + TTL semantic caching. |
+| [evaluators.py](src/shapley/evaluators.py) | Declarative evaluator engine (`json_schema`, ReDoS-guarded `regex_match`, `exact_match`, `json_field_predicate`, `latency_sla`) separating `content_passed` from `latency_passed`. |
+| [policies.py](src/shapley/policies.py) | Complete-case `UNKNOWN` intersection, deployable policies (`static_tier`, `complexity_threshold`, `cascade_escalation`), `ear_oracle` hindsight benchmark, and exact 2D Pareto frontier solver (`compute_2d_pareto_frontier`, `select_policy_for_floor`). |
+| [receipt.py](src/shapley/receipt.py) | Canonical JSON serializer (`allow_nan=False`, sorted UTF-8 keys, fixed-precision strings), SHA-256 `SavingsReceipt` builder, Markdown renderer, and raw-dict-first `verify_receipt_file()`. |
+| [report.py](src/shapley/report.py) | Self-contained, XSS-hardened HTML generator (`pareto-explorer.html`) with interactive quality floor slider, `document.createElementNS` SVG chart, and filterable decision audit table. |
+| [dashboard.py](src/shapley/dashboard.py) | Zero-CDN, XSS-hardened HTML generator (`render_live_finops_dashboard_html`) for the live FinOps control-plane `/dashboard` (unit economics KPIs, spend breakdowns, shadow-mode comparisons, circuit-breaker health panel, and recent OTel `gen_ai.*` spans). |
+| [thermostat.py](src/shapley/thermostat.py) | Autonomous `AgentBudgetThermostat` with per-`(org_id, agent_id)` spend ledgers, progressive tier throttling (`NORMAL -> THROTTLED_TO_MID -> THROTTLED_TO_COMPACT -> CIRCUIT_OPEN`), and repeated-`prompt_sha256` loop breaker. |
+| [learner.py](src/shapley/learner.py) | Quality-aware UCB1 `ContextualBanditRouter` (`ComplexityBucket`, `ArmStats`, `ContextualBanditConfig`) optimizing goodput across `(TaskCategory, ComplexityBucket)` contexts with `min_quality_floor` gating and deterministic JSON snapshots. |
+| [governance.py](src/shapley/governance.py) | Multi-tenant `TenantAuthRegistry` and thread-safe `TokenBucketRateLimiter` enforcing SHA-256 virtual API keys (`hmac.compare_digest`), RBAC (`admin`/`router_client`/`auditor`), cross-tenant `org_id` anti-spoofing, and per-tenant rate limits. |
+| [gateway.py](src/shapley/gateway.py) | `OpenAIRouterGateway` supporting `/v1/chat/completions` (`ChatCompletionRequest` / `ChatCompletionResponse`), non-disruptive shadow-mode counterfactual evaluation (`ShadowComparisonRecord`), and `/v1/finops/shadow-summary`. |
+| [telemetry.py](src/shapley/telemetry.py) | OpenTelemetry `gen_ai.*` and `cost_router.*` span instrumentation (`OTelSpanRecord`, `InMemorySpanExporter`), declarative policy loader (`load_policies_from_json`), and stratified holdout splitting (`split_workload_holdout`). |
+| [metrics.py](src/shapley/metrics.py) | Zero-dependency Prometheus `0.0.4` / OpenMetrics text exporter (`render_prometheus_metrics`) with label-value escaping (`escape_prometheus_label_value`) for `GET /metrics`. |
+| [judge.py](src/shapley/judge.py) | `LLMJudge` protocol, `DeterministicRubricJudge`, and `OutOfSamplePolicyAuditor` for train/holdout policy generalization audits (`HoldoutGeneralizationReport`). |
+| [server.py](src/shapley/server.py) | Zero-dependency `_RouterHTTPServer` (`ThreadingHTTPServer` + shared `_AsyncLoopRunner` background event loop via `create_router_http_server`) exposing `GET`/`HEAD` `/healthz`, `GET`/`HEAD` `/readyz`, `GET /openapi.json` (OpenAPI `3.1.0`), `/v1/models` and `/v1/models/{model_id}` (`ROUTER_CLIENT`), `/v1/chat/completions` (JSON + `stream=True` SSE `chat.completion.chunk` with 1 MiB `413` payload guard), `/v1/finops/shadow-summary`, `/v1/finops/economics`, `/v1/finops/circuits` (`AUDITOR`), `POST /v1/finops/circuits/reset` (`ADMIN`), `/metrics`, and `/dashboard` (strict `Content-Security-Policy`), with `X-Request-Id` correlation and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cache-Control`). |
+| [store.py](src/shapley/store.py) | Thread-safe WAL-mode `SQLiteEconomicsStore` for durable persistence of `SpendLedgerEntry`, `ShadowComparisonRecord`, and `OTelSpanRecord` with 8-place USD string precision, `SpendSummary` aggregation, `is_healthy()` readiness probe, and `prune_older_than()` telemetry retention pruning. |
+| [cli.py](src/shapley/cli.py) | Command-line interface exposing `shapley demo`, `shapley replay`, `shapley verify-receipt`, `shapley simulate-thermostat`, `shapley audit-holdout`, `shapley train-bandit`, `shapley issue-key`, `shapley list-keys`, `shapley rotate-key`, `shapley revoke-key`, `shapley prune-db`, and `shapley serve`. |
 
 ---
 
@@ -138,7 +138,7 @@ pip install -e ".[dev]"
 ### 2. Run the Zero-API-Key 60-Prompt Pareto Demo
 
 ```bash
-cost-router demo --out ./artifacts/demo --quality-floor 0.92
+shapley demo --out ./artifacts/demo --quality-floor 0.92
 ```
 
 Expected output:
@@ -157,7 +157,7 @@ Open `./artifacts/demo/pareto-explorer.html` in any browser to drag the **Qualit
 ### 3. Verify Canonical Receipt Integrity
 
 ```bash
-cost-router verify-receipt ./artifacts/demo/savings-receipt.json
+shapley verify-receipt ./artifacts/demo/savings-receipt.json
 # VERIFIED: OK (SHA-256: 0824aa5c1aa4346efa668ba393dbc032dc8ec311fd62245fa98c87c637eeebd7)
 ```
 
@@ -167,14 +167,14 @@ If any cost, pass rate, verdict, or provenance tag in `savings-receipt.json` is 
 
 ```bash
 # Offline deterministic replay against custom JSONL workload
-cost-router replay \
+shapley replay \
   --workload ./my-workload.jsonl \
   --out ./artifacts/custom-replay \
   --quality-floor 0.90
 
 # Live replay against an OpenAI-compatible or local Ollama endpoint with a $5.00 spend breaker
 export OPENAI_API_KEY="sk-..."
-cost-router replay \
+shapley replay \
   --workload ./my-workload.jsonl \
   --out ./artifacts/live-replay \
   --live \
@@ -190,14 +190,14 @@ cost-router replay \
 import asyncio
 from decimal import Decimal
 
-from cost_aware_model_router.gateway import (
+from shapley.gateway import (
     ChatCompletionRequest,
     ChatMessage,
     OpenAIRouterGateway,
 )
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.telemetry import InMemorySpanExporter
-from cost_aware_model_router.thermostat import AgentBudgetThermostat, BudgetPolicy
+from shapley.policies import default_policy_suite
+from shapley.telemetry import InMemorySpanExporter
+from shapley.thermostat import AgentBudgetThermostat, BudgetPolicy
 
 
 async def main() -> None:
@@ -242,7 +242,7 @@ asyncio.run(main())
 You can also compose heterogeneous providers per tier with `MultiProviderAdapter` (`tier_adapters` overrides `provider_adapters[spec.provider]`, falling back to `fallback_adapter` or emitting `ProvenanceTag.UNKNOWN` with `error_code="missing_provider_adapter"`):
 
 ```python
-from cost_aware_model_router import (
+from shapley import (
     AnthropicAdapter,
     DeterministicFixtureAdapter,
     ModelTier,
@@ -263,17 +263,17 @@ adapter = MultiProviderAdapter(
 
 ```bash
 # Multi-agent gateway + thermostat + OTel simulation
-cost-router simulate-thermostat --out ./artifacts/thermostat-sim
+shapley simulate-thermostat --out ./artifacts/thermostat-sim
 # Writes thermostat-economics.json, shadow-summary.json, and otel-spans.jsonl
 
 # Train/holdout split audit to detect in-sample threshold overfitting
-cost-router audit-holdout --out ./artifacts/holdout-audit --holdout-fraction 0.30 --quality-floor 0.90
+shapley audit-holdout --out ./artifacts/holdout-audit --holdout-fraction 0.30 --quality-floor 0.90
 # Writes holdout-generalization.json (e.g., 95.3% train vs 82.4% holdout on support-and-code-v1.jsonl)
 ```
 
 ### 7. Scrape Prometheus / OpenMetrics Endpoint (`GET /metrics`)
 
-The gateway ASGI transport (`create_gateway_asgi_transport` in [gateway.py](src/cost_aware_model_router/gateway.py)) and local HTTP server (`create_router_http_server` in [server.py](src/cost_aware_model_router/server.py)) expose `GET /metrics` (`text/plain; version=0.0.4; charset=utf-8`), powered by [metrics.py](src/cost_aware_model_router/metrics.py):
+The gateway ASGI transport (`create_gateway_asgi_transport` in [gateway.py](src/shapley/gateway.py)) and local HTTP server (`create_router_http_server` in [server.py](src/shapley/server.py)) expose `GET /metrics` (`text/plain; version=0.0.4; charset=utf-8`), powered by [metrics.py](src/shapley/metrics.py):
 
 - `cost_router_requests_total{org_id,tier,provenance,shadow_mode}` (counter)
 - `cost_router_spend_usd_total{org_id,tier,provenance}` (counter, 8-place USD `Decimal`)
@@ -281,13 +281,13 @@ The gateway ASGI transport (`create_gateway_asgi_transport` in [gateway.py](src/
 - `cost_router_cache_hits_total` (counter) and `cost_router_goodput_usd` (gauge) when a thermostat is attached
 - `cost_router_circuit_state` (gauge) for per-tier circuit breaker state when circuit breakers are configured
 
-### 8. Serve the Local OpenAI-Compatible HTTP Gateway (`cost-router serve`)
+### 8. Serve the Local OpenAI-Compatible HTTP Gateway (`shapley serve`)
 
-Start the zero-dependency `ThreadingHTTPServer` locally or in a non-root container (`Dockerfile`). Optionally provision a hashed `TenantAuthRegistry` JSON config via `cost-router issue-key` (`issue-key`, `rotate-key`, and `revoke-key` all persist `auth-config.json` atomically with `0o600` permissions via `_write_auth_config_atomic`) and load it with `--auth-config`, pass multi-tenant thermostat envelopes with `--budget-config`, and enable privacy-safe structured JSON access logs (`request_id`, `method`, `path`, `status_code`, `duration_ms`) with `--access-log`:
+Start the zero-dependency `ThreadingHTTPServer` locally or in a non-root container (`Dockerfile`). Optionally provision a hashed `TenantAuthRegistry` JSON config via `shapley issue-key` (`issue-key`, `rotate-key`, and `revoke-key` all persist `auth-config.json` atomically with `0o600` permissions via `_write_auth_config_atomic`) and load it with `--auth-config`, pass multi-tenant thermostat envelopes with `--budget-config`, and enable privacy-safe structured JSON access logs (`request_id`, `method`, `path`, `status_code`, `duration_ms`) with `--access-log`:
 
 ```bash
 # Issue a virtual API key (prints raw token once; stores only SHA-256 digest in auth-config.json)
-cost-router issue-key \
+shapley issue-key \
   --org-id org_demo \
   --role router_client \
   --rate-limit-rps 20.0 \
@@ -295,20 +295,20 @@ cost-router issue-key \
   --out ./artifacts/auth-config.json
 
 # List registered tenant virtual API keys (non-secret metadata only)
-cost-router list-keys --auth-config ./artifacts/auth-config.json
+shapley list-keys --auth-config ./artifacts/auth-config.json
 
 # Atomically rotate a tenant virtual API key (issues replacement key and disables old key by default)
-cost-router rotate-key \
+shapley rotate-key \
   --key-id <key_id> \
   --auth-config ./artifacts/auth-config.json
 
 # Revoke (disable) a tenant virtual API key in auth-config.json
-cost-router revoke-key \
+shapley revoke-key \
   --key-id <key_id> \
   --auth-config ./artifacts/auth-config.json
 
 # Start local HTTP router with shadow policy, fallback circuit breaker, bandit policy, auth config, multi-tenant budget config, structured access log, and $1.00/hr thermostat fallback budget
-cost-router serve \
+shapley serve \
   --host 127.0.0.1 \
   --port 8080 \
   --policy threshold-balanced \
@@ -322,7 +322,7 @@ cost-router serve \
   --access-log
 
 # Or serve against live OpenAI / Anthropic providers (shares _build_live_adapter() with replay; handles SIGTERM gracefully)
-cost-router serve \
+shapley serve \
   --live \
   --provider openai \
   --api-key-env OPENAI_API_KEY \
@@ -384,8 +384,8 @@ curl -s http://127.0.0.1:8080/dashboard
 Or build and run the non-root Docker image (`appuser`, port `8080`):
 
 ```bash
-docker build -t cost-aware-model-router .
-docker run --rm -p 8080:8080 cost-aware-model-router
+docker build -t shapley .
+docker run --rm -p 8080:8080 shapley
 ```
 
 Or start the production deployment with Docker Compose ([docker-compose.yml](docker-compose.yml)), which persists SQLite state in the `cost_router_data` volume (`/data/economics.db`), enables fallback routing (`--enable-fallback`), and probes `http://127.0.0.1:8080/readyz`:
@@ -394,12 +394,12 @@ Or start the production deployment with Docker Compose ([docker-compose.yml](doc
 docker compose up -d
 ```
 
-### 9. Calibrate Contextual Bandit Policy (`cost-router train-bandit`)
+### 9. Calibrate Contextual Bandit Policy (`shapley train-bandit`)
 
-Train the quality-aware UCB1 `ContextualBanditRouter` ([learner.py](src/cost_aware_model_router/learner.py)) over the bundled 60-prompt workload and export learned `(TaskCategory, ComplexityBucket) -> ModelTier` mappings:
+Train the quality-aware UCB1 `ContextualBanditRouter` ([learner.py](src/shapley/learner.py)) over the bundled 60-prompt workload and export learned `(TaskCategory, ComplexityBucket) -> ModelTier` mappings:
 
 ```bash
-cost-router train-bandit --out ./artifacts/bandit --epochs 4 --quality-floor 0.85
+shapley train-bandit --out ./artifacts/bandit --epochs 4 --quality-floor 0.85
 # Writes ./artifacts/bandit/bandit-policy.json and prints final epoch pass rate + learned context mappings
 ```
 
@@ -407,32 +407,32 @@ cost-router train-bandit --out ./artifacts/bandit --epochs 4 --quality-floor 0.8
 
 ```bash
 # 0. Print installed CLI version
-cost-router --version
+shapley --version
 
 # 1. Zero-API-key 60-prompt Pareto demo + SHA-256 receipt
-cost-router demo --out ./artifacts/demo --quality-floor 0.92
+shapley demo --out ./artifacts/demo --quality-floor 0.92
 
 # 2. Calibrate UCB1 contextual bandit and export bandit-policy.json
-cost-router train-bandit --out ./artifacts/bandit --epochs 4 --quality-floor 0.85
+shapley train-bandit --out ./artifacts/bandit --epochs 4 --quality-floor 0.85
 
 # 3. Issue, list, rotate, or revoke hashed tenant API keys (ROUTER_CLIENT, AUDITOR, or ADMIN)
-cost-router issue-key --org-id org_demo --role router_client --out ./artifacts/auth-config.json
-cost-router list-keys --auth-config ./artifacts/auth-config.json
-cost-router rotate-key --key-id <key_id> --auth-config ./artifacts/auth-config.json
-cost-router revoke-key --key-id <key_id> --auth-config ./artifacts/auth-config.json
+shapley issue-key --org-id org_demo --role router_client --out ./artifacts/auth-config.json
+shapley list-keys --auth-config ./artifacts/auth-config.json
+shapley rotate-key --key-id <key_id> --auth-config ./artifacts/auth-config.json
+shapley revoke-key --key-id <key_id> --auth-config ./artifacts/auth-config.json
 
 # 4. Serve OpenAI-compatible gateway (offline fixture or --live --provider openai|anthropic) with fallback circuit breakers, bandit policy, tenant auth/budget configs, and structured access logging
-cost-router serve \
+shapley serve \
   --enable-fallback \
   --circuit-failure-threshold 3 \
   --bandit-policy-file ./artifacts/bandit/bandit-policy.json \
   --auth-config ./artifacts/auth-config.json \
   --budget-config ./artifacts/budget-config.json \
   --access-log
-cost-router serve --live --provider anthropic --api-key-env ANTHROPIC_API_KEY --max-cost-usd 5.00000000
+shapley serve --live --provider anthropic --api-key-env ANTHROPIC_API_KEY --max-cost-usd 5.00000000
 
 # 5. Prune expired shadow_comparisons and otel_spans from SQLite while preserving spend_ledger totals
-cost-router prune-db --db ./artifacts/router-economics.db --max-age-seconds 604800
+shapley prune-db --db ./artifacts/router-economics.db --max-age-seconds 604800
 ```
 
 ---
@@ -475,7 +475,7 @@ pytest -q
 
 - **Enterprise API Reference:** [docs/API_REFERENCE.md](docs/API_REFERENCE.md)
 - **Production Deployment Guide:** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
-- **System Design & Engineering Review Record:** [docs/designs/cost-aware-model-router-m1.md](docs/designs/cost-aware-model-router-m1.md)
+- **System Design & Engineering Review Record:** [docs/designs/shapley-m1.md](docs/designs/shapley-m1.md)
 - **ADR-000 (Architecture Decision Record Template):** [docs/adr/000-template.md](docs/adr/000-template.md)
 - **ADR-001 (Milestone 1 — Hexagonal Core, Per-Metric Provenance & 2D Pareto Savings Receipt):** [docs/adr/001-milestone-1-pareto-replay-and-provenance.md](docs/adr/001-milestone-1-pareto-replay-and-provenance.md)
 - **ADR-002 (Milestone 2 — Agent Budget Thermostat, Shadow Gateway & OpenTelemetry Instrumentation):** [docs/adr/002-milestone-2-budget-thermostat-and-shadow-gateway.md](docs/adr/002-milestone-2-budget-thermostat-and-shadow-gateway.md)

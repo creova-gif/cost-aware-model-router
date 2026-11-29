@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     ComplexityFeatures,
     MetricProvenance,
     ModelTier,

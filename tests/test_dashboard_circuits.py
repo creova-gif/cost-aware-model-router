@@ -4,8 +4,8 @@ import json
 import re
 from typing import Any
 
-from cost_aware_model_router.dashboard import render_live_finops_dashboard_html
-from cost_aware_model_router.report import escape_json_for_script_tag
+from shapley.dashboard import render_live_finops_dashboard_html
+from shapley.report import escape_json_for_script_tag
 
 
 def _extract_snapshot(html_output: str) -> dict[str, Any]:

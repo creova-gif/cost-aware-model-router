@@ -6,17 +6,17 @@ from pathlib import Path
 
 import pytest
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     DeterministicFixtureAdapter,
     generate_bundled_workload,
     load_bundled_catalog,
 )
-from cost_aware_model_router.policies import (
+from shapley.policies import (
     build_evaluation_matrix,
     default_policy_suite,
     evaluate_policy_suite,
 )
-from cost_aware_model_router.receipt import (
+from shapley.receipt import (
     build_savings_receipt,
     canonical_json_bytes,
     verify_receipt_dict,

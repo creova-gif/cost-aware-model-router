@@ -1,6 +1,6 @@
 # Enterprise API Reference
 
-This document specifies the HTTP control-plane and inference gateway API exposed by `cost-router serve` (`create_router_http_server` in `src/cost_aware_model_router/server.py`).
+This document specifies the HTTP control-plane and inference gateway API exposed by `shapley serve` (`create_router_http_server` in `src/shapley/server.py`).
 
 ## Base URL & Transport
 
@@ -13,7 +13,7 @@ This document specifies the HTTP control-plane and inference gateway API exposed
 
 ## Authentication, RBAC & Rate Limiting
 
-When `--auth-config` is supplied to `cost-router serve`, all protected routes enforce Bearer token authentication (`Authorization: Bearer <token>`) via `TenantAuthRegistry`.
+When `--auth-config` is supplied to `shapley serve`, all protected routes enforce Bearer token authentication (`Authorization: Bearer <token>`) via `TenantAuthRegistry`.
 
 ### `TenantRole` Permissions
 

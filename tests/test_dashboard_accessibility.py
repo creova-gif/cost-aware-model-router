@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import re
 
-from cost_aware_model_router.dashboard import render_live_finops_dashboard_html
+from shapley.dashboard import render_live_finops_dashboard_html
 
 
 def test_dashboard_html_has_wcag_landmarks_and_skip_link() -> None:

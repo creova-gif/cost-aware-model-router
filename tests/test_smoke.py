@@ -1,4 +1,4 @@
-from cost_aware_model_router import healthcheck
+from shapley import healthcheck
 
 
 def test_healthcheck() -> None:

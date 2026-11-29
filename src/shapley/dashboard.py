@@ -4,7 +4,7 @@ import html
 import json
 from typing import Any
 
-from cost_aware_model_router.report import escape_json_for_script_tag
+from shapley.report import escape_json_for_script_tag
 
 
 def render_live_finops_dashboard_html(
@@ -13,7 +13,7 @@ def render_live_finops_dashboard_html(
     recent_spans: list[dict[str, Any]] | None = None,
     circuits: dict[str, Any] | None = None,
     *,
-    title: str = "Cost-Aware Model Router — Live FinOps Control Plane",
+    title: str = "Shapley — Live FinOps Control Plane",
 ) -> str:
     """Render a zero-CDN, self-contained HTML live FinOps control-plane dashboard."""
     snapshot: dict[str, Any] = {

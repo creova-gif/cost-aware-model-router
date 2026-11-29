@@ -7,14 +7,14 @@ from decimal import Decimal
 import httpx
 import pytest
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     DeterministicFixtureAdapter,
     OpenAICompatibleAdapter,
     generate_bundled_workload,
     load_bundled_catalog,
     validate_endpoint_security,
 )
-from cost_aware_model_router.schemas import ModelTier, ProvenanceTag
+from shapley.schemas import ModelTier, ProvenanceTag
 
 
 def test_endpoint_security_blocks_plaintext_http_auth_to_remote_host() -> None:

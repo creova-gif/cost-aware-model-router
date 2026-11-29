@@ -1,14 +1,14 @@
 services:
-  cost-router:
+  shapley:
     build:
       context: .
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
     volumes:
-      - cost_router_data:/data
+      - shapley_data:/data
     command:
-      - "cost-router"
+      - "shapley"
       - "serve"
       - "--host"
       - "0.0.0.0"
@@ -26,4 +26,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  cost_router_data:
+  shapley_data:

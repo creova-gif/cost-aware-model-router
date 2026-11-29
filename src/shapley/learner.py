@@ -7,7 +7,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     TIER_ORDER,
     ModelTier,
     TaskCategory,

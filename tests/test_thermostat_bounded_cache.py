@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-import cost_aware_model_router
-from cost_aware_model_router import (
+import shapley
+from shapley import (
     AgentBudgetThermostat,
     BoundedTTLCache,
     BudgetPolicy,
@@ -168,5 +168,5 @@ def test_resilience_symbols_exported_at_package_root() -> None:
         "ProviderCircuitBreaker": ProviderCircuitBreaker,
     }
     for name, symbol in expected_symbols.items():
-        assert getattr(cost_aware_model_router, name) is symbol
-        assert name in cost_aware_model_router.__all__
+        assert getattr(shapley, name) is symbol
+        assert name in shapley.__all__

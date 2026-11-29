@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from cost_aware_model_router.cli import build_parser, main
-from cost_aware_model_router.governance import TenantAuthRegistry, TenantRole
+from shapley.cli import build_parser, main
+from shapley.governance import TenantAuthRegistry, TenantRole
 
 
 def _parse_kv_output(stdout: str) -> dict[str, str]:

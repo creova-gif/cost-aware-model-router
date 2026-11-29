@@ -7,11 +7,11 @@ from http.server import ThreadingHTTPServer
 
 import httpx
 
-from cost_aware_model_router.adapters import DeterministicFixtureAdapter, load_bundled_catalog
-from cost_aware_model_router.gateway import OpenAIRouterGateway
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.schemas import PolicySpec
-from cost_aware_model_router.server import create_router_http_server
+from shapley.adapters import DeterministicFixtureAdapter, load_bundled_catalog
+from shapley.gateway import OpenAIRouterGateway
+from shapley.policies import default_policy_suite
+from shapley.schemas import PolicySpec
+from shapley.server import create_router_http_server
 
 _EXPECTED_PERMISSIONS_POLICY = "geolocation=(), microphone=(), camera=()"
 _EXPECTED_DASHBOARD_CSP = (

@@ -4,8 +4,8 @@ import math
 from decimal import Decimal
 from typing import assert_never
 
-from cost_aware_model_router.evaluators import evaluate_trace
-from cost_aware_model_router.schemas import (
+from shapley.evaluators import evaluate_trace
+from shapley.schemas import (
     TIER_ORDER,
     CellEvaluation,
     EvalRule,

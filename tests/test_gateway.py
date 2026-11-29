@@ -8,25 +8,25 @@ from pathlib import Path
 import httpx
 import pytest
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     DeterministicFixtureAdapter,
     generate_bundled_workload,
     load_bundled_catalog,
 )
-from cost_aware_model_router.gateway import (
+from shapley.gateway import (
     ChatCompletionRequest,
     ChatMessage,
     OpenAIRouterGateway,
     create_asgi_or_httpx_app,
 )
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.schemas import (
+from shapley.policies import default_policy_suite
+from shapley.schemas import (
     ModelTier,
     PolicyKind,
     PolicySpec,
     TaskCategory,
 )
-from cost_aware_model_router.telemetry import (
+from shapley.telemetry import (
     InMemorySpanExporter,
     OTelSpanRecord,
     load_policies_from_json,

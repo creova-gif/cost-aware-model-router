@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from cost_aware_model_router.cli import _write_auth_config_atomic, main
+from shapley.cli import _write_auth_config_atomic, main
 
 
 def _parse_kv_output(stdout: str) -> dict[str, str]:

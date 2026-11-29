@@ -8,12 +8,12 @@ from urllib.parse import quote
 
 import httpx
 
-from cost_aware_model_router.adapters import DeterministicFixtureAdapter, load_bundled_catalog
-from cost_aware_model_router.gateway import OpenAIRouterGateway
-from cost_aware_model_router.governance import TenantAuthRegistry, TenantRole
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.schemas import ModelTier, PolicySpec
-from cost_aware_model_router.server import create_router_http_server
+from shapley.adapters import DeterministicFixtureAdapter, load_bundled_catalog
+from shapley.gateway import OpenAIRouterGateway
+from shapley.governance import TenantAuthRegistry, TenantRole
+from shapley.policies import default_policy_suite
+from shapley.schemas import ModelTier, PolicySpec
+from shapley.server import create_router_http_server
 
 
 def _policy_by_id(policy_id: str) -> PolicySpec:
@@ -68,7 +68,7 @@ def test_openapi_json_returns_310_spec_with_bearer_auth_and_core_paths() -> None
         assert resp.status_code == 200
         spec = resp.json()
         assert spec["openapi"] == "3.1.0"
-        assert spec["info"]["title"] == "Cost-Aware Model Router API"
+        assert spec["info"]["title"] == "Shapley API"
         assert spec["components"]["securitySchemes"]["BearerAuth"] == {
             "type": "http",
             "scheme": "bearer",

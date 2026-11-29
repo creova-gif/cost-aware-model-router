@@ -1,4 +1,4 @@
-# Contributing to Cost-Aware Model Router
+# Contributing to Shapley
 
 Thank you for contributing! This project follows the shared engineering standards in [AGENTS.md](AGENTS.md) and the security invariants in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 
@@ -15,7 +15,7 @@ pip install -e ".[dev]"
 Verify the CLI is available:
 
 ```bash
-cost-router --help
+shapley --help
 ```
 
 ## 2. Required Static Analysis & Testing

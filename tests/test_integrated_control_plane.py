@@ -7,11 +7,11 @@ from pathlib import Path
 import httpx
 import pytest
 
-from cost_aware_model_router.cli import main
-from cost_aware_model_router.gateway import OpenAIRouterGateway
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.schemas import ModelTier
-from cost_aware_model_router.thermostat import AgentBudgetThermostat, BudgetPolicy, ThermostatAction
+from shapley.cli import main
+from shapley.gateway import OpenAIRouterGateway
+from shapley.policies import default_policy_suite
+from shapley.schemas import ModelTier
+from shapley.thermostat import AgentBudgetThermostat, BudgetPolicy, ThermostatAction
 
 
 @pytest.mark.anyio

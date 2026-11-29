@@ -6,17 +6,17 @@ from pathlib import Path
 
 import pytest
 
-from cost_aware_model_router.adapters import DeterministicFixtureAdapter, load_bundled_catalog
-from cost_aware_model_router.cli import _build_gateway_for_serve, build_parser, main
-from cost_aware_model_router.gateway import (
+from shapley.adapters import DeterministicFixtureAdapter, load_bundled_catalog
+from shapley.cli import _build_gateway_for_serve, build_parser, main
+from shapley.gateway import (
     ChatCompletionRequest,
     ChatMessage,
     OpenAIRouterGateway,
 )
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.schemas import ModelTier, PolicySpec, TaskCategory
-from cost_aware_model_router.store import SQLiteEconomicsStore
-from cost_aware_model_router.thermostat import AgentBudgetThermostat, BudgetPolicy
+from shapley.policies import default_policy_suite
+from shapley.schemas import ModelTier, PolicySpec, TaskCategory
+from shapley.store import SQLiteEconomicsStore
+from shapley.thermostat import AgentBudgetThermostat, BudgetPolicy
 
 
 def _policy_by_id(policy_id: str) -> PolicySpec:

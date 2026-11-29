@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 
 import httpx
 
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     TIER_ORDER,
     ComplexityFeatures,
     EvalRule,

@@ -7,15 +7,15 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from cost_aware_model_router.adapters import load_bundled_catalog, sha256_hex
-from cost_aware_model_router.resilience import (
+from shapley.adapters import load_bundled_catalog, sha256_hex
+from shapley.resilience import (
     BoundedTTLCache,
     CircuitBreakerConfig,
     CircuitState,
     FallbackChainAdapter,
     ProviderCircuitBreaker,
 )
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     ComplexityFeatures,
     EvalRule,
     EvalType,

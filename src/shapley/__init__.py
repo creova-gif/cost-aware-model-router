@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     AnthropicAdapter,
     DeterministicFixtureAdapter,
     OpenAICompatibleAdapter,
     ProviderAdapter,
 )
-from cost_aware_model_router.dashboard import render_live_finops_dashboard_html
-from cost_aware_model_router.gateway import (
+from shapley.dashboard import render_live_finops_dashboard_html
+from shapley.gateway import (
     ChatCompletionRequest,
     ChatCompletionResponse,
     ChatMessage,
@@ -15,14 +15,14 @@ from cost_aware_model_router.gateway import (
     ShadowComparisonRecord,
     ThermostatBlockedError,
 )
-from cost_aware_model_router.governance import (
+from shapley.governance import (
     AuthDecision,
     TenantAuthRegistry,
     TenantKeyRecord,
     TenantRole,
     TokenBucketRateLimiter,
 )
-from cost_aware_model_router.judge import (
+from shapley.judge import (
     DeterministicRubricJudge,
     HoldoutGeneralizationReport,
     JudgeVerdict,
@@ -30,22 +30,22 @@ from cost_aware_model_router.judge import (
     OutOfSamplePolicyAuditor,
     RubricCriterion,
 )
-from cost_aware_model_router.learner import (
+from shapley.learner import (
     ArmStats,
     ComplexityBucket,
     ContextualBanditConfig,
     ContextualBanditRouter,
 )
-from cost_aware_model_router.metrics import render_prometheus_metrics
-from cost_aware_model_router.registry import MultiProviderAdapter
-from cost_aware_model_router.resilience import (
+from shapley.metrics import render_prometheus_metrics
+from shapley.registry import MultiProviderAdapter
+from shapley.resilience import (
     BoundedTTLCache,
     CircuitBreakerConfig,
     CircuitState,
     FallbackChainAdapter,
     ProviderCircuitBreaker,
 )
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     ModelTier,
     PolicyKind,
     PolicyResult,
@@ -56,10 +56,10 @@ from cost_aware_model_router.schemas import (
     TaskCategory,
     WorkloadItem,
 )
-from cost_aware_model_router.server import create_router_http_server
-from cost_aware_model_router.store import SQLiteEconomicsStore
-from cost_aware_model_router.telemetry import InMemorySpanExporter, OTelSpanRecord
-from cost_aware_model_router.thermostat import (
+from shapley.server import create_router_http_server
+from shapley.store import SQLiteEconomicsStore
+from shapley.telemetry import InMemorySpanExporter, OTelSpanRecord
+from shapley.thermostat import (
     AgentBudgetThermostat,
     BudgetPolicy,
     SpendLedgerEntry,

@@ -7,8 +7,8 @@ from typing import Any
 
 import pytest
 
-import cost_aware_model_router as router_sdk
-from cost_aware_model_router import (
+import shapley as router_sdk
+from shapley import (
     AnthropicAdapter,
     DeterministicFixtureAdapter,
     OpenAICompatibleAdapter,
@@ -17,18 +17,18 @@ from cost_aware_model_router import (
     create_router_http_server,
     render_prometheus_metrics,
 )
-from cost_aware_model_router.adapters import AnthropicAdapter as DirectAnthropicAdapter
-from cost_aware_model_router.adapters import (
+from shapley.adapters import AnthropicAdapter as DirectAnthropicAdapter
+from shapley.adapters import (
     DeterministicFixtureAdapter as DirectDeterministicFixtureAdapter,
 )
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     OpenAICompatibleAdapter as DirectOpenAICompatibleAdapter,
 )
-from cost_aware_model_router.adapters import ProviderAdapter as DirectProviderAdapter
-from cost_aware_model_router.metrics import (
+from shapley.adapters import ProviderAdapter as DirectProviderAdapter
+from shapley.metrics import (
     render_prometheus_metrics as direct_render_prometheus_metrics,
 )
-from cost_aware_model_router.server import (
+from shapley.server import (
     create_router_http_server as direct_create_router_http_server,
 )
 

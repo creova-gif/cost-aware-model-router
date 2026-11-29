@@ -4,8 +4,8 @@ from decimal import Decimal
 
 import pytest
 
-from cost_aware_model_router.evaluators import evaluate_trace, validate_safe_regex
-from cost_aware_model_router.schemas import (
+from shapley.evaluators import evaluate_trace, validate_safe_regex
+from shapley.schemas import (
     EvalRule,
     EvalType,
     ExecutionTrace,

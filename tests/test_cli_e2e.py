@@ -4,7 +4,7 @@ import json
 import time
 from pathlib import Path
 
-from cost_aware_model_router.cli import main
+from shapley.cli import main
 
 
 def test_cli_demo_and_verify_receipt_end_to_end(tmp_path: Path) -> None:

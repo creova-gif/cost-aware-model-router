@@ -4,7 +4,7 @@ import json
 import re
 from typing import Any, assert_never
 
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     EvalRule,
     EvalType,
     EvalVerdict,

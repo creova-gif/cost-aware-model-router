@@ -3,19 +3,19 @@ from __future__ import annotations
 import asyncio
 from decimal import Decimal
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     DeterministicFixtureAdapter,
     generate_bundled_workload,
     load_bundled_catalog,
 )
-from cost_aware_model_router.policies import (
+from shapley.policies import (
     build_evaluation_matrix,
     compute_2d_pareto_frontier,
     default_policy_suite,
     evaluate_policy_suite,
     select_policy_for_floor,
 )
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     ComplexityFeatures,
     EvalRule,
     EvalType,

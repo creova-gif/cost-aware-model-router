@@ -4,18 +4,18 @@ import asyncio
 import json
 import re
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     DeterministicFixtureAdapter,
     generate_bundled_workload,
     load_bundled_catalog,
 )
-from cost_aware_model_router.policies import (
+from shapley.policies import (
     build_evaluation_matrix,
     default_policy_suite,
     evaluate_policy_suite,
 )
-from cost_aware_model_router.receipt import build_savings_receipt, render_receipt_markdown
-from cost_aware_model_router.report import (
+from shapley.receipt import build_savings_receipt, render_receipt_markdown
+from shapley.report import (
     escape_json_for_script_tag,
     render_pareto_explorer_html,
 )

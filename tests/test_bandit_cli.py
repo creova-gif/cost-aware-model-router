@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from cost_aware_model_router.cli import build_parser, main
-from cost_aware_model_router.learner import ContextualBanditRouter
-from cost_aware_model_router.schemas import ModelTier
+from shapley.cli import build_parser, main
+from shapley.learner import ContextualBanditRouter
+from shapley.schemas import ModelTier
 
 
 def test_build_parser_train_bandit_defaults() -> None:

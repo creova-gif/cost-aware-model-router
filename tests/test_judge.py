@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from cost_aware_model_router.judge import (
+from shapley.judge import (
     DeterministicRubricJudge,
     HoldoutGeneralizationReport,
     JudgeVerdict,
@@ -14,7 +14,7 @@ from cost_aware_model_router.judge import (
     OutOfSamplePolicyAuditor,
     RubricCriterion,
 )
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     ComplexityFeatures,
     EvalRule,
     EvalType,
@@ -24,7 +24,7 @@ from cost_aware_model_router.schemas import (
     TaskCategory,
     WorkloadItem,
 )
-from cost_aware_model_router.telemetry import split_workload_holdout
+from shapley.telemetry import split_workload_holdout
 
 
 def _sha256(text: str) -> str:

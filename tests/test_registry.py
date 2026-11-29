@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import httpx
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     AnthropicAdapter,
     DeterministicFixtureAdapter,
     OpenAICompatibleAdapter,
@@ -15,8 +15,8 @@ from cost_aware_model_router.adapters import (
     generate_bundled_workload,
     load_bundled_catalog,
 )
-from cost_aware_model_router.registry import MultiProviderAdapter
-from cost_aware_model_router.schemas import (
+from shapley.registry import MultiProviderAdapter
+from shapley.schemas import (
     ExecutionTrace,
     ModelTier,
     PricingCatalog,

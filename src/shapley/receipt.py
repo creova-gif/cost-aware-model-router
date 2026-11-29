@@ -7,8 +7,8 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from cost_aware_model_router.policies import select_policy_for_floor
-from cost_aware_model_router.schemas import (
+from shapley.policies import select_policy_for_floor
+from shapley.schemas import (
     CellEvaluation,
     ModelTier,
     PolicyResult,

@@ -12,16 +12,16 @@ from typing import TYPE_CHECKING, Any, Literal
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     DeterministicFixtureAdapter,
     ProviderAdapter,
     load_bundled_catalog,
 )
-from cost_aware_model_router.governance import TenantAuthRegistry, TenantRole
-from cost_aware_model_router.learner import ContextualBanditRouter
-from cost_aware_model_router.metrics import render_prometheus_metrics
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.schemas import (
+from shapley.governance import TenantAuthRegistry, TenantRole
+from shapley.learner import ContextualBanditRouter
+from shapley.metrics import render_prometheus_metrics
+from shapley.policies import default_policy_suite
+from shapley.schemas import (
     TIER_ORDER,
     ComplexityFeatures,
     EvalRule,
@@ -38,14 +38,14 @@ from cost_aware_model_router.schemas import (
     format_usd_str,
     quantize_usd,
 )
-from cost_aware_model_router.telemetry import (
+from shapley.telemetry import (
     InMemorySpanExporter,
     OTelAttributeValue,
     OTelSpanRecord,
     generate_span_id,
     generate_trace_id,
 )
-from cost_aware_model_router.thermostat import (
+from shapley.thermostat import (
     AgentBudgetThermostat,
     SpendLedgerEntry,
     ThermostatAction,
@@ -53,7 +53,7 @@ from cost_aware_model_router.thermostat import (
 )
 
 if TYPE_CHECKING:
-    from cost_aware_model_router.store import SQLiteEconomicsStore
+    from shapley.store import SQLiteEconomicsStore
 
 
 class ThermostatBlockedError(Exception):

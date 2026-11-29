@@ -10,35 +10,35 @@ import httpx
 import pytest
 from pydantic import ValidationError
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     DeterministicFixtureAdapter,
     OpenAICompatibleAdapter,
     generate_bundled_workload,
     load_bundled_catalog,
     validate_endpoint_security,
 )
-from cost_aware_model_router.evaluators import (
+from shapley.evaluators import (
     MAX_REGEX_PATTERN_LENGTH,
     evaluate_single_rule,
     validate_safe_regex,
 )
-from cost_aware_model_router.policies import (
+from shapley.policies import (
     build_evaluation_matrix,
     default_policy_suite,
     evaluate_policy_suite,
 )
-from cost_aware_model_router.receipt import (
+from shapley.receipt import (
     build_savings_receipt,
     compute_receipt_digest,
     render_receipt_markdown,
     verify_receipt_dict,
     verify_receipt_file,
 )
-from cost_aware_model_router.report import (
+from shapley.report import (
     escape_json_for_script_tag,
     render_pareto_explorer_html,
 )
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     EvalRule,
     EvalType,
     ModelTier,
@@ -48,7 +48,7 @@ from cost_aware_model_router.schemas import (
     WorkloadItem,
     quantize_usd,
 )
-from cost_aware_model_router.thermostat import (
+from shapley.thermostat import (
     AgentBudgetThermostat,
     BudgetPolicy,
     ThermostatAction,

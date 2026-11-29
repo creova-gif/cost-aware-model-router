@@ -5,13 +5,13 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     ComplexityFeatures,
     ModelTier,
     ProvenanceTag,
     TaskCategory,
 )
-from cost_aware_model_router.thermostat import (
+from shapley.thermostat import (
     AgentBudgetThermostat,
     BudgetPolicy,
     ThermostatAction,

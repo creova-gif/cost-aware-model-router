@@ -7,17 +7,17 @@ from http.server import ThreadingHTTPServer
 
 import httpx
 
-from cost_aware_model_router.adapters import DeterministicFixtureAdapter, load_bundled_catalog
-from cost_aware_model_router.gateway import OpenAIRouterGateway
-from cost_aware_model_router.governance import TenantAuthRegistry, TenantRole
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.resilience import (
+from shapley.adapters import DeterministicFixtureAdapter, load_bundled_catalog
+from shapley.gateway import OpenAIRouterGateway
+from shapley.governance import TenantAuthRegistry, TenantRole
+from shapley.policies import default_policy_suite
+from shapley.resilience import (
     CircuitBreakerConfig,
     FallbackChainAdapter,
     ProviderCircuitBreaker,
 )
-from cost_aware_model_router.schemas import ModelTier, PolicySpec
-from cost_aware_model_router.server import create_router_http_server
+from shapley.schemas import ModelTier, PolicySpec
+from shapley.server import create_router_http_server
 
 
 def _policy_by_id(policy_id: str) -> PolicySpec:

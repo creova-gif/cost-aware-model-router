@@ -7,9 +7,9 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from cost_aware_model_router.schemas import ModelTier, ProvenanceTag, TaskCategory
-from cost_aware_model_router.store import SQLiteEconomicsStore
-from cost_aware_model_router.thermostat import SpendLedgerEntry
+from shapley.schemas import ModelTier, ProvenanceTag, TaskCategory
+from shapley.store import SQLiteEconomicsStore
+from shapley.thermostat import SpendLedgerEntry
 
 
 def _make_entry(request_id: str = "req-ctx-1", org_id: str = "org-ctx") -> SpendLedgerEntry:

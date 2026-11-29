@@ -9,10 +9,10 @@ from unittest.mock import MagicMock
 
 import pytest
 
-import cost_aware_model_router.cli as cli_module
-from cost_aware_model_router.cli import build_parser, main
-from cost_aware_model_router.gateway import OpenAIRouterGateway
-from cost_aware_model_router.governance import TenantAuthRegistry, TenantRole
+import shapley.cli as cli_module
+from shapley.cli import build_parser, main
+from shapley.gateway import OpenAIRouterGateway
+from shapley.governance import TenantAuthRegistry, TenantRole
 
 
 def _parse_kv_output(stdout: str) -> dict[str, str]:

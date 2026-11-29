@@ -5,24 +5,24 @@ import time
 from decimal import Decimal
 from pathlib import Path
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     DeterministicFixtureAdapter,
     generate_bundled_workload,
     load_bundled_catalog,
 )
-from cost_aware_model_router.cli import run_pipeline
-from cost_aware_model_router.dashboard import render_live_finops_dashboard_html
-from cost_aware_model_router.gateway import (
+from shapley.cli import run_pipeline
+from shapley.dashboard import render_live_finops_dashboard_html
+from shapley.gateway import (
     ChatCompletionRequest,
     ChatMessage,
     OpenAIRouterGateway,
 )
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.receipt import render_receipt_markdown
-from cost_aware_model_router.report import render_pareto_explorer_html
-from cost_aware_model_router.schemas import ModelTier, ProvenanceTag, TaskCategory
-from cost_aware_model_router.store import SQLiteEconomicsStore
-from cost_aware_model_router.thermostat import AgentBudgetThermostat, BudgetPolicy
+from shapley.policies import default_policy_suite
+from shapley.receipt import render_receipt_markdown
+from shapley.report import render_pareto_explorer_html
+from shapley.schemas import ModelTier, ProvenanceTag, TaskCategory
+from shapley.store import SQLiteEconomicsStore
+from shapley.thermostat import AgentBudgetThermostat, BudgetPolicy
 
 
 def test_thermostat_routing_overhead_under_budget() -> None:

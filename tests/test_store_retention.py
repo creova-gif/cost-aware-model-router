@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from cost_aware_model_router.gateway import ShadowComparisonRecord
-from cost_aware_model_router.schemas import ModelTier, ProvenanceTag, TaskCategory
-from cost_aware_model_router.store import SQLiteEconomicsStore
-from cost_aware_model_router.telemetry import OTelSpanRecord
-from cost_aware_model_router.thermostat import SpendLedgerEntry
+from shapley.gateway import ShadowComparisonRecord
+from shapley.schemas import ModelTier, ProvenanceTag, TaskCategory
+from shapley.store import SQLiteEconomicsStore
+from shapley.telemetry import OTelSpanRecord
+from shapley.thermostat import SpendLedgerEntry
 
 
 def _make_ledger_entry(request_id: str, cost_usd: str = "0.01000000") -> SpendLedgerEntry:
@@ -68,7 +68,7 @@ def test_prune_older_than_deletes_old_events_and_preserves_spend_totals(
     with SQLiteEconomicsStore(db_path) as store:
         # Old records at t = base_epoch - 200s
         monkeypatch.setattr(
-            "cost_aware_model_router.store.time.time_ns",
+            "shapley.store.time.time_ns",
             lambda: (base_epoch - 200) * 1_000_000_000,
         )
         store.record_ledger_entry(_make_ledger_entry("req-old", cost_usd="0.02000000"))
@@ -78,7 +78,7 @@ def test_prune_older_than_deletes_old_events_and_preserves_spend_totals(
 
         # Recent records at t = base_epoch - 20s
         monkeypatch.setattr(
-            "cost_aware_model_router.store.time.time_ns",
+            "shapley.store.time.time_ns",
             lambda: (base_epoch - 20) * 1_000_000_000,
         )
         store.record_ledger_entry(_make_ledger_entry("req-new", cost_usd="0.03000000"))
@@ -119,11 +119,11 @@ def test_prune_older_than_strict_less_than_cutoff(monkeypatch: pytest.MonkeyPatc
     cutoff_ns = int((now_epoch - max_age) * 1_000_000_000)
 
     with SQLiteEconomicsStore(":memory:") as store:
-        monkeypatch.setattr("cost_aware_model_router.store.time.time_ns", lambda: cutoff_ns)
+        monkeypatch.setattr("shapley.store.time.time_ns", lambda: cutoff_ns)
         store.record_shadow_comparison(_make_shadow_record("at-cutoff"))
         store.record_span(_make_span("00000000000000aa"))
 
-        monkeypatch.setattr("cost_aware_model_router.store.time.time_ns", lambda: cutoff_ns - 1)
+        monkeypatch.setattr("shapley.store.time.time_ns", lambda: cutoff_ns - 1)
         store.record_shadow_comparison(_make_shadow_record("before-cutoff"))
         store.record_span(_make_span("00000000000000bb"))
 

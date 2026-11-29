@@ -4,11 +4,11 @@ from typing import Protocol, runtime_checkable
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from cost_aware_model_router.policies import (
+from shapley.policies import (
     build_evaluation_matrix,
     evaluate_policy_suite,
 )
-from cost_aware_model_router.schemas import (
+from shapley.schemas import (
     ExecutionTrace,
     ModelTier,
     PolicyKind,
@@ -17,7 +17,7 @@ from cost_aware_model_router.schemas import (
     ProvenanceTag,
     WorkloadItem,
 )
-from cost_aware_model_router.telemetry import split_workload_holdout
+from shapley.telemetry import split_workload_holdout
 
 DEFAULT_COMPACT_GRID: tuple[float, ...] = (
     0.0,

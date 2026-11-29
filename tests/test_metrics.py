@@ -5,24 +5,24 @@ from decimal import Decimal
 
 import httpx
 
-from cost_aware_model_router.adapters import (
+from shapley.adapters import (
     DeterministicFixtureAdapter,
     load_bundled_catalog,
 )
-from cost_aware_model_router.gateway import OpenAIRouterGateway
-from cost_aware_model_router.metrics import (
+from shapley.gateway import OpenAIRouterGateway
+from shapley.metrics import (
     escape_prometheus_label_value,
     render_prometheus_metrics,
 )
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.schemas import (
+from shapley.policies import default_policy_suite
+from shapley.schemas import (
     ModelTier,
     PolicySpec,
     ProvenanceTag,
     TaskCategory,
 )
-from cost_aware_model_router.telemetry import InMemorySpanExporter, OTelSpanRecord
-from cost_aware_model_router.thermostat import AgentBudgetThermostat, BudgetPolicy
+from shapley.telemetry import InMemorySpanExporter, OTelSpanRecord
+from shapley.thermostat import AgentBudgetThermostat, BudgetPolicy
 
 
 def _policy_by_id(policy_id: str) -> PolicySpec:

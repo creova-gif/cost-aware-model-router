@@ -12,18 +12,18 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from cost_aware_model_router.dashboard import render_live_finops_dashboard_html
-from cost_aware_model_router.gateway import (
+from shapley.dashboard import render_live_finops_dashboard_html
+from shapley.gateway import (
     ChatCompletionRequest,
     ChatCompletionResponse,
     OpenAIRouterGateway,
     ThermostatBlockedError,
 )
-from cost_aware_model_router.governance import TenantRole
-from cost_aware_model_router.metrics import render_prometheus_metrics
-from cost_aware_model_router.openapi import build_openapi_spec
-from cost_aware_model_router.resilience import CircuitState, ProviderCircuitBreaker
-from cost_aware_model_router.schemas import ModelTier
+from shapley.governance import TenantRole
+from shapley.metrics import render_prometheus_metrics
+from shapley.openapi import build_openapi_spec
+from shapley.resilience import CircuitState, ProviderCircuitBreaker
+from shapley.schemas import ModelTier
 
 MAX_REQUEST_BODY_BYTES = 1_048_576
 _REQUEST_ID_MAX_LEN = 128

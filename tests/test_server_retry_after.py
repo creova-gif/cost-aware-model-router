@@ -8,13 +8,13 @@ from http.server import ThreadingHTTPServer
 
 import httpx
 
-from cost_aware_model_router.adapters import DeterministicFixtureAdapter, load_bundled_catalog
-from cost_aware_model_router.gateway import OpenAIRouterGateway
-from cost_aware_model_router.governance import TenantAuthRegistry, TenantRole
-from cost_aware_model_router.policies import default_policy_suite
-from cost_aware_model_router.schemas import ModelTier, PolicySpec
-from cost_aware_model_router.server import create_router_http_server
-from cost_aware_model_router.thermostat import AgentBudgetThermostat, BudgetPolicy
+from shapley.adapters import DeterministicFixtureAdapter, load_bundled_catalog
+from shapley.gateway import OpenAIRouterGateway
+from shapley.governance import TenantAuthRegistry, TenantRole
+from shapley.policies import default_policy_suite
+from shapley.schemas import ModelTier, PolicySpec
+from shapley.server import create_router_http_server
+from shapley.thermostat import AgentBudgetThermostat, BudgetPolicy
 
 
 def _policy_by_id(policy_id: str) -> PolicySpec:

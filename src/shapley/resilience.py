@@ -10,8 +10,8 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from cost_aware_model_router.adapters import ProviderAdapter, sha256_hex
-from cost_aware_model_router.schemas import (
+from shapley.adapters import ProviderAdapter, sha256_hex
+from shapley.schemas import (
     TIER_ORDER,
     ExecutionTrace,
     ModelTier,

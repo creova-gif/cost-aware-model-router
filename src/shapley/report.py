@@ -3,7 +3,7 @@ from __future__ import annotations
 import html
 import json
 
-from cost_aware_model_router.schemas import SavingsReceipt
+from shapley.schemas import SavingsReceipt
 
 
 def escape_json_for_script_tag(json_str: str) -> str:
@@ -31,7 +31,7 @@ def render_pareto_explorer_html(receipt: SavingsReceipt, markdown_receipt: str) 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cost-Aware Model Router — Pareto Explorer ({workload_title})</title>
+<title>Shapley — Pareto Explorer ({workload_title})</title>
 <style>
   :root {{
     --bg: #fafafa;
@@ -126,7 +126,7 @@ def render_pareto_explorer_html(receipt: SavingsReceipt, markdown_receipt: str) 
 <div class="container">
   <header class="panel header-bar">
     <div>
-      <h1>Cost-Aware Model Router — Pareto Explorer &amp; Auditable Savings Receipt</h1>
+      <h1>Shapley — Pareto Explorer &amp; Auditable Savings Receipt</h1>
       <div class="sub mono" id="header-meta">Workload: {workload_title} | Integrity SHA-256: {digest_short}...</div>
     </div>
     <div class="badges">
