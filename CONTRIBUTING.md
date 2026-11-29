@@ -50,3 +50,7 @@ All contributions must uphold the five security invariants documented in [docs/T
 3. **Fail-Closed Spend & Loop Protection:** Respect quantized `Decimal` spend caps (`--max-cost-usd`, `AgentBudgetThermostat`) and repeated-prompt loop circuit breakers.
 4. **Honest Provenance:** Tag every metric with `measured`, `modeled`, or `unknown` and preserve complete-case intersection accounting.
 5. **No Secrets or Sensitive Fixtures:** Never commit `.env` files, API keys, or PII/PHI fixtures. Keep HTTP redirects disabled (`follow_redirects=False`) and escape untrusted strings in HTML (`report.py`) and Prometheus labels (`metrics.py`).
+
+## Code of Conduct
+
+This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
