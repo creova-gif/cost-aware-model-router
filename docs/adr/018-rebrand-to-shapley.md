@@ -12,7 +12,7 @@ The project shipped v0.4.0 under the working name `cost-aware-model-router`, a d
 2. PyPI/artifact name: `shapley`. Console script: `shapley` (e.g. `shapley serve`, `shapley demo`).
 3. **Observability contract is NOT renamed.** Prometheus metrics (`cost_router_requests_total`, `cost_router_spend_usd_total`, `cost_router_circuit_state`, `cost_router_goodput_usd`, …) and OTel span attributes (`cost_router.*`) are a stable external API. Any deployed scrape config, dashboard, or alert referencing `cost_router.*` keeps working. A future `shapley_*` alias series may be added but `cost_router_*` must not be removed without a major-version bump.
 4. **"Goodput" survives as a metric term, never a brand.** `cost_per_successful_outcome_usd` / `cost_router_goodput_usd` stay; prose uses lowercase *goodput* for the unit and `Shapley` for the product.
-5. GitHub URLs still point at `creova-gif/cost-aware-model-router` until the remote repo is renamed (GitHub redirects make old links valid either way). Remote repo rename and handle/domain registration are external actions pending owner action.
+5. GitHub repo renamed to `creova-gif/shapley` (old URLs redirect). Handle/domain/PyPI registration remains an external action.
 6. Historical records (CHANGELOG entries, ADRs 001–017, `docs/designs/cost-aware-model-router-m1.md`) retain the old name verbatim — they describe releases and decisions made under it.
 7. Docker Compose named volume renamed `cost_router_data` → `shapley_data`. Orphaned old volume data can be recovered via `docker volume inspect cost_router_data` if needed.
 

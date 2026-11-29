@@ -43,8 +43,8 @@ name and never write "shapley" for the metric.
   alert rules depend on them. See ADR-018.
 - Historical records: `CHANGELOG.md`, ADRs 001–017, and
   `docs/designs/cost-aware-model-router-m1.md` keep the old name verbatim.
-- GitHub remote remains `creova-gif/cost-aware-model-router` until the repo is
-  renamed on GitHub (redirects keep old links valid).
+- GitHub repo is `creova-gif/shapley` (old `cost-aware-model-router` URLs
+  redirect automatically).
 
 ## Voice
 

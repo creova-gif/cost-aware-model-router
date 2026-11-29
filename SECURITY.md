@@ -13,7 +13,7 @@ Only the current minor release series receives security updates and patches.
 
 **Please do not open public GitHub issues for security vulnerabilities.**
 
-To report a security issue privately, use **GitHub Private Vulnerability Reporting / Security Advisories** on the [`creova-gif/cost-aware-model-router`](https://github.com/creova-gif/cost-aware-model-router/security/advisories/new) repository.
+To report a security issue privately, use **GitHub Private Vulnerability Reporting / Security Advisories** on the [`creova-gif/shapley`](https://github.com/creova-gif/shapley/security/advisories/new) repository.
 
 When submitting a report, please include:
 
